@@ -351,7 +351,11 @@ footer .wrap {
   gap: 6px;
   flex-wrap: wrap;
 }
-footer div div {
+footer .profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
   margin-left: auto;
 }
 @media (min-width: 1800px) {
@@ -408,10 +412,6 @@ footer div div {
     grid-template-columns: 1fr;
     gap: 30px;
     padding: 54px 0;
-  }
-  footer div div {
-    width: 100%;
-    margin-top: 12px;
   }
   .hero {
     background-position: 64% bottom;
