@@ -1,4 +1,7 @@
 User-agent: is_archiver
 Disallow: /
 
+User-agent: *
+Allow: /
+
 Sitemap: https://127001.it/sitemap.xml

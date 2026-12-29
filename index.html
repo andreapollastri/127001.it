@@ -3,11 +3,76 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>127001.it — Free Wildcard DNS for Local Development</title>
+    <title>Free Wildcard DNS for Local Development | 127001.it</title>
     <meta
       name="description"
-      content="Use any subdomain of 127001.it for your local development server. Free wildcard DNS pointing to 127.0.0.1, with no hosts file edits."
+      content="Use real subdomains on localhost without editing your hosts file. Every *.127001.it address resolves to 127.0.0.1 for free, on any port."
     />
+    <link rel="canonical" href="https://127001.it/" />
+    <meta name="author" content="Andrea Pollastri" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="127001.it" />
+    <meta property="og:url" content="https://127001.it/" />
+    <meta
+      property="og:title"
+      content="127001.it — Free wildcard DNS for localhost"
+    />
+    <meta
+      property="og:description"
+      content="Test apps, APIs and tenants on local subdomains. Every *.127001.it address points to 127.0.0.1, with no hosts file edits."
+    />
+    <meta property="og:image" content="https://127001.it/social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="127001.it — Real domains for localhost. Free wildcard DNS. A pixel art cat watches the sunset over a city."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="127001.it — Free wildcard DNS for localhost"
+    />
+    <meta
+      name="twitter:description"
+      content="Test apps, APIs and tenants on local subdomains. Every *.127001.it address points to 127.0.0.1, with no hosts file edits."
+    />
+    <meta name="twitter:image" content="https://127001.it/social-card.png" />
+    <meta
+      name="twitter:image:alt"
+      content="127001.it — Real domains for localhost. Free wildcard DNS. A pixel art cat watches the sunset over a city."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "127001.it",
+            "url": "https://127001.it/",
+            "inLanguage": "en",
+            "image": "https://127001.it/social-card.png",
+            "author": {
+              "@type": "Person",
+              "name": "Andrea Pollastri",
+              "url": "https://web.ap.it/",
+              "sameAs": "https://github.com/andreapollastri"
+            },
+            "about": { "@id": "https://127001.it/#dns" }
+          },
+          {
+            "@id": "https://127001.it/#dns",
+            "@type": "Service",
+            "name": "127001.it",
+            "serviceType": "Wildcard DNS for local development",
+            "description": "Free wildcard DNS that resolves subdomains of 127001.it to 127.0.0.1.",
+            "url": "https://127001.it/"
+          }
+        ]
+      }
+    </script>
+    <link rel="preload" href="skyline.png" as="image" />
     <link rel="icon" href="cat.svg" />
     <link
       rel="preload"
@@ -146,7 +211,7 @@
         <section class="guide" id="how-it-works">
           <div>
             <b>How it works</b>
-            <h2>One DNS record.</h2>
+            <h2>How wildcard DNS works.</h2>
             <p>
               The wildcard A record maps <code>*.127001.it</code> to the IPv4
               loopback address. Start your app on port 3000 and open
@@ -166,7 +231,7 @@
         <section class="guide" id="teams">
           <div>
             <b>For teams</b>
-            <h2>Share the same URLs.</h2>
+            <h2>Share local URLs with your team.</h2>
             <p>
               Commit these addresses to <code>.env.example</code>. Everyone can
               run the same services on the same ports. Each link opens the
