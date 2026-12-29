@@ -507,3 +507,332 @@ footer .profile {
     scroll-behavior: auto;
   }
 }
+
+/* The family: one project at a time under a pixel sky (family.js). */
+.family {
+  padding: 64px 0 24px;
+}
+.family-head,
+.family-controls,
+.family-count,
+.family-link,
+.family-list a {
+  display: flex;
+  align-items: center;
+}
+.family-head {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.family-head h2 {
+  max-width: 17em;
+  margin: 12px 0 0;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+}
+.family-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.family-list a {
+  flex-wrap: wrap;
+  gap: 6px 11px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid #303148;
+  border-radius: 10px;
+  background: #11121f;
+}
+.family-list a:hover {
+  border-color: var(--fam);
+}
+.family-list small {
+  display: block;
+  width: 100%;
+  margin: 0;
+  color: var(--gray);
+  font:
+    0.88rem/1.5 Inter,
+    sans-serif;
+}
+.family img {
+  border-radius: 24%;
+}
+.family-controls {
+  flex: none;
+  gap: 8px;
+}
+.family-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #393949;
+  border-radius: 10px;
+  background: #14141f;
+}
+.family-controls button:hover {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.family-icon {
+  display: grid;
+}
+.family-stage {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #303148;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, #11121f 48%, transparent 62%),
+    #11121f url(family/sky.svg) 0 0/384px 256px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.family-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 102px;
+  background: url(family/ground.svg) 0 100%/720px 102px repeat-x;
+  pointer-events: none;
+}
+.family-panel {
+  grid-area: 1/1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  padding: 40px clamp(28px, 6vw, 84px) 74px clamp(24px, 4vw, 52px);
+  visibility: hidden;
+}
+.family-panel.is-active {
+  visibility: visible;
+}
+.family-copy {
+  z-index: 2;
+  min-width: 0;
+  opacity: 0;
+}
+.is-active .family-copy {
+  opacity: 1;
+  transition: opacity 0.4s steps(5);
+}
+.family-count {
+  gap: 12px;
+  margin: 0;
+  color: color-mix(in srgb, var(--fam) 60%, #fff);
+  font: 600 0.83rem var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.family-count span {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--fam);
+  color: var(--tile);
+  font-size: 0.75rem;
+}
+.family-name {
+  margin: 12px 0 10px;
+  color: #fff;
+  font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+  font-weight: 740;
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+.family-text {
+  max-width: 34ch;
+  margin: 0;
+  color: #bfc0d1;
+  font-size: clamp(1rem, 1.36vw, 1.2rem);
+  text-wrap: balance;
+}
+.family-link {
+  gap: 9px;
+  width: fit-content;
+  margin-top: 24px;
+  padding: 11px 18px;
+  border-radius: 9px;
+  background: var(--fam);
+  color: var(--tile);
+  font-size: 0.93rem;
+  font-weight: 660;
+}
+a.family-link:hover {
+  color: var(--tile);
+}
+.family-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.family-panel:hover .family-link span {
+  transform: translateX(4px);
+}
+.family-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 192px;
+  aspect-ratio: 1;
+  transform: translateY(120px);
+}
+.is-active .family-art {
+  transform: none;
+  transition: transform 0.6s steps(12);
+}
+.family-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--fam) 70%, #fff),
+    var(--fam) 60%,
+    color-mix(in srgb, var(--fam) 60%, #090a14)
+  );
+  mask: url(family/disc.svg) center/100% no-repeat;
+}
+.family-art img {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  box-shadow: 0 0 0 4px #11121f;
+}
+.family-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.family-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 13px 4px 15px;
+  border: 1px solid #303148;
+  border-radius: 10px;
+  background: #11121f;
+  color: var(--gray);
+  font-size: 0.8rem;
+  font-weight: 550;
+}
+.family-tab:hover,
+.family-tab[aria-selected="true"] {
+  color: #fff;
+  border-color: var(--fam);
+}
+.family-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--fam) 13%, #11121f);
+}
+.family-tab.is-here::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--fam);
+}
+.family-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--fam) 0 6px,
+    transparent 6px 8px
+  );
+  clip-path: inset(0 100% 0 0);
+}
+[aria-selected="true"] > .family-bar {
+  clip-path: none;
+}
+.is-playing [aria-selected="true"] > .family-bar {
+  animation: family-bar 6s steps(20) forwards;
+}
+.family.is-playing:hover .family-bar,
+.family.is-playing:has(:focus-visible) .family-bar,
+.family.is-offscreen .family-bar {
+  animation-play-state: paused;
+}
+@keyframes family-bar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 980px) {
+  .family-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .family {
+    padding: 46px 0 10px;
+  }
+  .family-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .family-stage {
+    background:
+      linear-gradient(color-mix(in srgb, #11121f 80%, transparent) 0 0),
+      #11121f url(family/sky.svg) 0 0/384px 256px;
+  }
+  .family-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 22px 70px;
+  }
+  .family-art {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 96px;
+  }
+  .family-art img {
+    width: 44px;
+    height: 44px;
+  }
+  .family-name {
+    margin-top: 46px;
+  }
+  .family-stage::after {
+    height: 68px;
+    background-size: 480px 68px;
+  }
+  .family-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .family-tab {
+    flex: none;
+    width: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-active .family-copy,
+  .is-active .family-art {
+    transition: none;
+  }
+}
